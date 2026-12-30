@@ -1,0 +1,150 @@
+HALO STUDIO 2.0    |    INCOMPLETE    |    Windows x64 preview
+
+GET STARTED
+
+1. Quit the earlier Halo from its tray menu. Stop any other taskbar
+   skin or live wallpaper utility for the first test.
+2. Extract the entire ZIP. Open Halo-Studio.exe as your regular user.
+   Keep the included Moonveil.mp4 in a stable folder. No separate Rust,
+   Python, browser engine, account or installer is needed.
+3. Choose Profiles > Islands for the split dock, red anime eyes and
+   Moonveil still scene. Move the mouse toward the eyes to expand them.
+4. For the animated scene choose Wallpapers > Add video and select
+   Moonveil.mp4. The six scene cards themselves are static. Use Hide
+   to see the whole desktop. Playback pauses on battery by default.
+5. Press Ctrl + Alt + H to reopen Halo. Right-click the notch or dock
+   for quick actions. Quit restores the effects Halo manages and exits.
+
+SHORTCUTS
+
+Ctrl + Alt + H    Show or hide settings
+Ctrl + Alt + N    Toggle notch
+Ctrl + Alt + P    Pause or resume the desktop effects
+1 through 8       Jump to a page while settings have focus
+Esc               Hide the settings panel
+
+If another app owns a shortcut, use the tray icon or run Halo again.
+Drag an empty area of the top bar to move the panel.
+
+CUSTOMIZE
+
+Studio
+Click a scene for its background and matching accent. Pick a swatch or
+choose Custom to open the Windows color picker. Halo uses a lighter
+version of very dark accents for readable buttons. The studio illustration
+shows an example dock and scene, even if a video or Windows wallpaper
+is active. Undo steps through the last 16 settings changes in this run.
+
+Taskbar & dock
+Keep the native taskbar or select Auto-hide Windows bar for a dock-first
+layout. Auto-hide changes the Windows setting while Halo runs. Reveal
+the Windows bar by moving to the screen edge. Pause or Quit attempts to
+restore the previous setting. Turn Split islands off for one strip.
+The CPU/RAM section opens Task Manager. The middle includes Start,
+Explorer, Halo, up to four .exe pins, and running window icons limited
+to available space. Hover for a window preview. Click to activate or
+minimize a running window. The clock opens Halo. Try the three sizes,
+visibility modes and margin choices. The dock runs alongside Explorer.
+Protected or minimized windows can have an empty preview.
+Taskbar finishes depend on the Windows shell. Some builds ignore them.
+
+Anime notch
+Choose Ronin, Starlight, Cyber or Clock, then change iris color, width,
+shape, opacity and screen position. The eyes track the pointer, blink
+and expand into playback controls. With Open on hover disabled, click
+to expand. Use a media-enabled player. The buttons send system media
+keys. The focus duration comes from Widgets. Motion off stops animated
+transitions. Low power disables eye tracking and blinking.
+
+Wallpapers
+Add up to 12 local videos, one at a time. Use Next to cycle manually
+or choose an interval. The same interval can rotate still scenes. Clear
+list removes playlist entries, leaving media files alone. Choose Fill,
+Fit or Stretch. Codec and renderer support affect playback speed,
+framing and looping. A tiny restart gap can depend on the decoder.
+Desktop audio plays only with the desktop in focus. The sample has
+no audio. Desktop only also pauses the picture when an app takes focus.
+Maximized foreground windows, full-screen apps, Windows energy saver
+and lock also suspend playback. Notebook users can disable Pause on
+battery if desired. Prefer 1080p H.264 at 24 or 30 fps on integrated
+graphics. Windows N needs the Media Feature Pack for video playback.
+
+Live lyrics
+Enable Media session. Play a song and wait for its title. Choose Load
+lyrics and select your own UTF-8 .lrc file under 1 MiB. Halo remembers
+the last 32 artist/title pairings and their offsets locally. Use the
+notch, the floating two-line strip, or both. Plus advances lyrics in
+0.1-second increments. Sweep estimates progress within a timed line.
+No online lyrics lookup is performed. Long lines may be shortened.
+Synchronization depends on timing data exposed by the media player.
+Try Timing-demo.lrc with any 21-second or longer track, seek to the
+beginning, then Unlink after testing.
+
+Widgets and glass
+Pick a clock, system meters or a focus timer and one of six positions.
+Widgets ignore mouse clicks. Pinned widgets can appear over other apps.
+Use the notch to start or stop a session. Some overlays hide while
+settings are in front to keep their controls accessible.
+Try Explorer first, then Mica, Acrylic or Mica Alt, and optional edge
+color and corners. Full system backdrops target Windows 11 build 22621+.
+Some apps paint opaque areas over Windows materials. Even a successful
+request may only affect title bars or borders. All apps targets eligible
+top-level windows. Halo does not inject code into Explorer.
+
+Profiles
+Islands, Study, Cinema and Low power are quick setups. Save your own
+in any of three slots. Click Save twice within five seconds to replace
+an occupied slot. Load restores the stored settings including paths,
+pins and LRC pairings. Reset keeps the slots. Pause cancels a focus
+session and releases wallpaper resources. Quit ends the process.
+
+PERFORMANCE AND RECOVERY
+
+The sidebar shows process working set in MiB. GPU memory, shared system
+costs and disk size are separate. To reduce activity choose Low power,
+keep video off, and turn off the media session if you do not use it.
+Follow and Blink use short timers. No continuous full-screen rendering
+loop runs for the still scenes. The animated wallpaper requires decoding.
+
+If something looks wrong, first use Pause, Undo or Quit. Hold Shift
+when opening a stopped copy of Halo to start with defaults and then
+select Profiles > Restore defaults. After an abnormal exit, start and
+quit Halo normally. If necessary turn off Automatically hide the taskbar
+in Windows taskbar settings, reopen any affected windows or sign out
+after saving work. Only the primary display is targeted for overlays
+and wallpaper. This preview does not install a service or add startup
+entries. The executable is unsigned.
+
+To remove Halo, quit, then delete the extracted folder. Local settings
+are under %LOCALAPPDATA%\HaloDesktop. Halo 2 uses studio.ini and can
+read an older options.ini on first run. Keep that older file to retain
+v1 settings. Profiles are setup-1.ini through setup-3.ini. These files
+can contain media titles, pinned application paths and local filenames.
+Do not share them publicly. A temporary autohide.restore marker records
+an outstanding taskbar restoration.
+
+BUILD NOTES
+
+Cross-compiled with Rust 1.88 for x86_64-pc-windows-gnu. The package was
+checked for PE architecture and imports. Nineteen platform-independent
+tests passed. This is a preview. No live Windows session was available
+for testing shell integration or measuring RAM, CPU and frame rate.
+Target systems are Intel/AMD Windows 10 1809+ and Windows 11 x64.
+Actual media support, shell effects and performance vary by machine.
+
+In Source, use cargo build --release --locked on Windows with a working
+Rust toolchain. Run cargo test --locked to check the portable logic.
+GNU windres embeds the icon on GNU targets when available.
+
+To render the original wallpaper from Source on a system with Rust and
+FFmpeg, pipe the example output to FFmpeg in a binary-safe shell.
+
+cargo run --release --example motion | ffmpeg -f rawvideo -pix_fmt rgb24 -s 1920x1080 -r 24 -i - -c:v libx264 -crf 16 -pix_fmt yuv420p Moonveil.mp4
+
+References reviewed for design and Windows integration
+https://github.com/fursonek/smooth
+https://github.com/HM-dev3/lite-wallpaper
+https://www.youtube.com/watch?v=SV2ma5uGASM
+https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwm_systembackdrop_type
+https://learn.microsoft.com/en-us/windows/win32/shell/abm-setstate
+https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/nf-dwmapi-dwmregisterthumbnail

@@ -1,0 +1,20 @@
+[package]
+name = "halo-desktop"
+edition = "2021"
+version = "2.0.0"
+
+[[bin]]
+name = "Halo"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59.0", features = ["Win32_Foundation","Win32_UI_WindowsAndMessaging","Win32_UI_Shell","Win32_UI_Controls_Dialogs","Win32_UI_Input_KeyboardAndMouse","Win32_UI_HiDpi","Win32_Graphics_Gdi","Win32_Graphics_Dwm","Win32_System_LibraryLoader","Win32_System_Threading","Win32_System_Power","Win32_System_SystemInformation","Win32_System_ProcessStatus","Win32_Security","Win32_Storage_FileSystem","Win32_System_Diagnostics_Debug","Win32_System_RemoteDesktop"] }
+windows = {version="0.58.0",features=["implement","Foundation","Foundation_Collections","Media_Control","Win32_Foundation","Win32_Media_MediaFoundation","Win32_System_Com","Win32_System_WinRT","Win32_Graphics_Direct3D9","Win32_Graphics_Dxgi_Common"]}
+windows-core="0.58.0"
+
+[profile.release]
+opt-level=2
+lto=true
+codegen-units=1
+strip=true
+panic="abort"

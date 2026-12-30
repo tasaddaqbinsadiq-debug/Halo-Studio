@@ -1,0 +1,1 @@
+dadfc0de1b6c49620c1c784368fd6b29e6c1506dab36f71728ee81ce46589cf1  dist/Halo-Studio-2.0-x64.zip
